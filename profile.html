@@ -1,0 +1,175 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Profile — Dark Theme</title>
+  <style>
+    /* Dark theme variables */
+    :root{
+      --bg:#0b1020;
+      --card:#0f1724;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --text:#e6eef8;
+      --radius:14px;
+      --gap:16px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(16,185,129,0.06), transparent),
+                  var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+    }
+
+    .container{
+      width:100%;
+      max-width:880px;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:var(--gap);
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--card), rgba(12,16,24,0.9));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 1px 0 var(--glass);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .profile-pic{
+      width:100%;
+      aspect-ratio:1/1;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:48px;
+      color:var(--muted);
+      margin-bottom:14px;
+      overflow:hidden;
+    }
+
+    h1{font-size:20px;margin:0 0 6px 0}
+    p.muted{color:var(--muted);margin:0 0 14px 0}
+
+    .info-row{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+    .label{color:var(--muted);font-size:13px;min-width:110px}
+    .value{font-weight:600}
+
+    .right{
+      display:flex;flex-direction:column;gap:12px;
+    }
+
+    .stats{
+      display:flex;gap:12px;flex-wrap:wrap
+    }
+    .stat{
+      background:var(--glass-2);
+      padding:12px;border-radius:10px;flex:1;min-width:120px;border:1px solid rgba(255,255,255,0.02)
+    }
+    .stat .big{font-size:18px;font-weight:700}
+    .stat .small{font-size:12px;color:var(--muted)}
+
+    .notes{
+      margin-top:8px;color:var(--muted);font-size:13px
+    }
+
+    footer{grid-column:1/-1;text-align:center;margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:760px){
+      .container{grid-template-columns:1fr;}
+      .profile-pic{aspect-ratio:3/1}
+    }
+
+    /* small utility */
+    .cta{
+      margin-top:10px;display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;background:linear-gradient(90deg,var(--accent), #4f46e5);color:white;box-shadow:0 6px 18px rgba(79,70,229,0.18)
+    }
+
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <!-- left column: brief card -->
+    <section class="card">
+      <div class="profile-pic" aria-hidden>
+        <!-- Replace initials below or use an <img> tag -->
+         <img src="profilepassport.jpg">
+        <span id="initials">VS</span>
+      </div>
+
+      <h1 id="name">Vedika</h1>
+      <p class="muted" id="roll">Roll Number: B35</p>
+
+      <div>
+        <div class="info-row"><span class="label">Address</span><span class="value" id="address">33,Bedian Mohalla ,Mehli Gate,Phagwara</span></div>
+        <div class="info-row"><span class="label">Semester</span><span class="value" id="sem">5</span></div>
+        <div class="info-row"><span class="label">CGPI</span><span class="value" id="cgpi">8.26</span></div>
+      </div>
+
+      <a class="cta" href="viewDetails.html">View Details</a>
+    </section>
+
+    <!-- right column: more info -->
+    <section class="card right" id="details">
+      <div>
+        <h3 style="margin:0 0 8px 0">About</h3>
+        <p class="muted notes">I am a computer engineering student interested in web development and machine learning. I love building small projects and contributing to open-source.</p>
+      </div>
+
+      <div>
+        <h4 style="margin:0 0 8px 0">Academic Stats</h4>
+        <div class="stats">
+          <div class="stat">
+            <div class="big" id="stat-roll">Reg No.: 12326838</div>
+            <div class="small">Identifier</div>
+          </div>
+
+          <div class="stat">
+            <div class="big" id="stat-sem">Sem: 5</div>
+            <div class="small">Current semester</div>
+          </div>
+
+          <div class="stat">
+            <div class="big" id="stat-cgpi">8.26</div>
+            <div class="small">CGPI</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="margin:14px 0 8px 0">Contact</h4>
+        <div class="info-row"><span class="label">Email</span><span class="value" id="email">sapraXXXX@gmail.com</span></div>
+        <div class="info-row"><span class="label">Phone</span><span class="value" id="phone">+91-9988XXXXXX</span></div>
+      </div>
+
+      <div>
+        <h4 style="margin:14px 0 8px 0">Notes</h4>
+        <p class="muted notes">I am passionate about learning new technologies and constantly improving my skills. I aim to maintain a strong academic record while exploring real-world projects. </p>
+      </div>
+
+    </section>
+
+    <footer>Made with ♥ — Dark theme profile template</footer>
+  </main>
+</body>
+</html>
